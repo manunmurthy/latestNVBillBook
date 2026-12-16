@@ -162,7 +162,7 @@ def _generate_reports(
         )
         report_month = f"{selected_months[0]}_to_{selected_months[-1]}"
         parsed_items = [(report_month, filtered_meta, filtered_transactions)]
-    elif not args.vendor_report:
+    else:
         selected_months = month_filter or [infer_report_month(parsed.meta, parsed.transactions)]
         parsed_items = []
         for report_month in selected_months:

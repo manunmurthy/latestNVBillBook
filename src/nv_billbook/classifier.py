@@ -16,6 +16,8 @@ FLAT_PATTERNS = [
     re.compile(r"\b([ABC]\d{3})\b", re.IGNORECASE),
     re.compile(r"([ABC])(\d{3})(?=[A-Z\s\-]|$)", re.IGNORECASE),
     re.compile(r"-([ABC]\d{3})\s", re.IGNORECASE),
+    re.compile(r"\b([ABC])\s*BLOCK\s*[- ]?(\d{3})\b", re.IGNORECASE),
+    re.compile(r"([ABC])\s*BLOCK\s*[- ]?(\d{3})\b", re.IGNORECASE),
 ]
 
 INCOME_TYPE_RULES: list[tuple[str, Iterable[str]]] = [
@@ -69,7 +71,7 @@ def extract_income_type(text: str) -> str:
 
 
 def extract_payer_name(text: str) -> str:
-    narration = text.strip()
+    narration = re.sub(r"\s+", " ", text).strip()
 
     # HDFC fund transfer narrations often put the payer after a flat/purpose
     # segment and end with a bank-generated F reference.
@@ -87,21 +89,27 @@ def extract_payer_name(text: str) -> str:
     if tpt_match:
         return tpt_match.group(2).strip()
 
-    neft_match = re.search(r"NEFT CR-[^-]+-(.+?)-FLAT MAINTENANCE", narration, re.IGNORECASE)
+    neft_match = re.search(r"NEFT\s*CR-[^-]+-(.+)$", narration, re.IGNORECASE)
     if neft_match:
-        return neft_match.group(1).strip()
+        name = neft_match.group(1).strip()
+        # Strip common statement suffixes that can appear after payer name.
+        name = re.sub(
+            r"[\s-]+(?:NAVA\s*VAIBHAVA(?:\s*RESI.*)?|FLAT\s*MAINTENANCE.*|MAINTENANCE.*|NAVA\b.*)$",
+            "",
+            name,
+            flags=re.IGNORECASE,
+        ).strip(" -")
+        # Normalize hyphen/space noise from PDF extraction.
+        name = re.sub(r"\s*-\s*", " ", name).strip()
+        name = re.sub(r"\s+", " ", name)
+        return name
 
-    neft_match = re.search(r"NEFT CR-[^-]+-(.+?)-NAVA VAIBHAVA", narration, re.IGNORECASE)
-    if neft_match:
-        return neft_match.group(1).strip()
-
-    neft_fallback = re.search(r"NEFT CR-[^-]+-(.+?)-", narration, re.IGNORECASE)
-    if neft_fallback:
-        return neft_fallback.group(1).strip()
-
-    imps_match = re.search(r"IMPS-\d+-(.+?)-", narration, re.IGNORECASE)
+    imps_match = re.search(r"IMPS-\d+-(.+?)(?:-[A-Z0-9]+(?:[- ].*)?)?$", narration, re.IGNORECASE)
     if imps_match:
-        return imps_match.group(1).strip()
+        name = imps_match.group(1).strip(" -")
+        # If narration didn't include bank tail, name may be the whole remainder.
+        name = re.sub(r"\s+", " ", name)
+        return name
 
     return ""
 

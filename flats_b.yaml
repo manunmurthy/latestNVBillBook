@@ -106,6 +106,7 @@ flats:
     sqft: 1104
     payer_names:
     - RAMAKRISHNA SURYANARAYANA RAO
+    - RAMAKRISHNASURYANARAYANARAO
     notes: ''
     upi_ids: []
   B105:
@@ -134,6 +135,7 @@ flats:
     sqft: 1228
     payer_names:
     - GEETHA B
+    - GEETHA
     notes: ''
     upi_ids: []
   B109:
@@ -196,6 +198,7 @@ flats:
     sqft: 1104
     payer_names:
     - SUMITKUMARSHRIKANTPUJERI
+    - SUMITKUMARSHRIKANTPUJE
     notes: ''
     upi_ids: []
   B206:
@@ -251,6 +254,7 @@ flats:
     sqft: 1244
     payer_names:
     - SUBHANKAR SINHA MAHAPATRA
+    - SUBHANKARSINHA
     notes: ''
     upi_ids: []
   B302:

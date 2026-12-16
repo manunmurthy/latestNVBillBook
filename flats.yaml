@@ -39,6 +39,8 @@ meta:
     2026-08: 221
     2026-09: 246
     2026-10: 234
+    2026-11: 217
+    2026-12: 
   sources:
   - Flat dimension table (FLAT NO / SBA SQFT) — committee reference
   - HDFC Acct_Statement_June2026.xls — payer names from credit transactions
@@ -56,6 +58,7 @@ meta:
   statements_processed:
   - 2026-05
   - 2026-06
+  - 2026-11
 unmapped_payers:
   description: Payers in bank credits with no flat in narration — add to flats.<FLAT>.payer_names
     once confirmed
@@ -156,6 +159,7 @@ unmapped_payers:
     seen_in:
     - 2026-05
     - 2026-06
+    - 2026-11
   - name: GOUTHAM S
     payment_count: 2
     total_amount: 3272.0
@@ -268,6 +272,7 @@ unmapped_payers:
     seen_in:
     - 2026-05
     - 2026-06
+    - 2026-11
   - name: MR RAGHU SRINIVASAN
     payment_count: 2
     total_amount: 6783.0
@@ -303,6 +308,7 @@ unmapped_payers:
     seen_in:
     - 2026-05
     - 2026-06
+    - 2026-11
   - name: VARUNA KAKATHKAR
     payment_count: 2
     total_amount: 8223.0
@@ -388,11 +394,63 @@ unmapped_payers:
     total_amount: 6423.0
     seen_in:
     - 2026-06
+    - 2026-11
   - name: EARESH KUMAR L
     payment_count: 1
     total_amount: 3312.0
     seen_in:
     - 2026-06
+  - name: DRANILJACOB PURTY
+    payment_count: 1
+    total_amount: 3671.0
+    seen_in:
+    - 2026-11
+  - name: MRMANIKANTAD
+    payment_count: 1
+    total_amount: 3364.0
+    seen_in:
+    - 2026-11
+  - name: DAYAKUMARI NAVAVAI
+    payment_count: 1
+    total_amount: 3679.0
+    seen_in:
+    - 2026-11
+  - name: ROHANANAND
+    payment_count: 1
+    total_amount: 561.0
+    seen_in:
+    - 2026-11
+  - name: BHOOPATHYJ
+    payment_count: 1
+    total_amount: 3901.0
+    seen_in:
+    - 2026-11
+  - name: DEEKSHA SHARMA
+    payment_count: 1
+    total_amount: 3776.0
+    seen_in:
+    - 2026-11
+  - name: KUMARASOMASEKHARABABUL
+    payment_count: 1
+    total_amount: 3481.0
+    seen_in:
+    - 2026-11
+  - name: KRISHNAV
+    payment_count: 2
+    total_amount: 3649.0
+    seen_in:
+    - 2026-11
+  - name: ROMMALA
+    payment_count: 1
+    total_amount: 3541.0
+    seen_in:
+    - 2026-11
+  - name: NOV2026GARBAGEBIL / BBLOCK104
+    payment_count: 2
+    total_amount: 3079.0
+    seen_in:
+    - 2026-11
+    notes: 'Narration contains BBLOCK104; flat inferred as B104 but payer name missing'
   - name: SHYAM SINGH
     payment_count: 1
     total_amount: 32500.0
@@ -498,6 +556,7 @@ unmapped_payers:
     total_amount: 2860.0
     seen_in:
     - 2026-05
+    - 2026-11
   - name: AJITAV DUTTA
     payment_count: 1
     total_amount: 4284.0

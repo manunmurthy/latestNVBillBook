@@ -12,9 +12,7 @@ def test_pdf_transaction_regex_keeps_withdrawal_deposit_and_closing_balance_sepa
     match = TRANSACTION_RE.match(row)
 
     assert match is not None
-    assert match.group("withdrawal") == "0.00"
-    assert match.group("deposit") == "2,920.00"
-    assert match.group("closing") == "976,055.50"
+    assert match.group("amounts") == "0.00 2,920.00 976,055.50"
 
 
 class _TablePage:

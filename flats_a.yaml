@@ -51,6 +51,7 @@ flats:
     sqft: 1547
     payer_names:
     - CHENNAMADHAVUNIABHINAY
+    - CHENNAMADHAVUNI ABHINAY
     notes: ''
     upi_ids: []
   A009:
@@ -217,6 +218,7 @@ flats:
     sqft: 1144
     payer_names:
     - SANKETH S JAIN
+    - SANKETHSJAIN
     notes: ''
     upi_ids: []
   A113:
@@ -275,6 +277,7 @@ flats:
     payer_names:
     - SAUMYA RANJAN MOHAPATRA
     - MR SAUMYA RANJAN MOH
+    - SAUMYARANJAN
     notes: ''
     upi_ids: []
   A201:
@@ -442,6 +445,8 @@ flats:
     sqft: 1424
     payer_names:
     - GOUTAM B K
+    - GOUTHAMB
+    - GOUTHAM B
     notes: ''
     upi_ids: []
   A305:
@@ -473,6 +478,7 @@ flats:
     - PUDOTARAJIVRAICHOWDARI
     - PUDOTA RAJIV RAI CHO
     - AROGYA MARY MALLAVARAPU
+    - AROGYAMARY
     notes: ''
     upi_ids: []
   A309:

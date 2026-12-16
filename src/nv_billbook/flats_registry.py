@@ -14,6 +14,11 @@ def _normalize_name(value: str) -> str:
     return re.sub(r"\s+", " ", value.upper().strip())
 
 
+def _compact_name(value: str) -> str:
+    """Normalize names ignoring spaces/hyphens/punctuation for fuzzy matching."""
+    return re.sub(r"[^A-Z0-9]", "", value.upper())
+
+
 @dataclass
 class FlatInfo:
     flat_no: str
@@ -120,7 +125,8 @@ class FlatsRegistry:
 
     def lookup_by_payer(self, payer_name: str) -> FlatInfo | None:
         normalized = _normalize_name(payer_name)
-        if not normalized:
+        compact = _compact_name(payer_name)
+        if not normalized and not compact:
             return None
 
         flat_no = self._payer_index.get(normalized)
@@ -128,8 +134,18 @@ class FlatsRegistry:
             return self.flats[flat_no]
 
         for key, candidate_flat in self._payer_index.items():
-            if normalized in key or key in normalized:
+            if normalized and (normalized in key or key in normalized):
                 return self.flats[candidate_flat]
+
+        if compact:
+            for key, candidate_flat in self._payer_index.items():
+                compact_key = _compact_name(key)
+                if compact_key and (
+                    compact == compact_key
+                    or compact in compact_key
+                    or compact_key in compact
+                ):
+                    return self.flats[candidate_flat]
 
         return None
 
