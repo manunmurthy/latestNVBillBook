@@ -42,7 +42,8 @@ flats:
   B007:
     block: B
     sqft: 1336
-    payer_names: []
+    payer_names:
+    - BHOOPATHYJ
     notes: ''
     upi_ids: []
   B008:
