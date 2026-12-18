@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
@@ -20,6 +21,7 @@ BLUE_FILL = PatternFill("solid", fgColor="DDEBF7")
 TITLE_FONT = Font(bold=True, size=14, color="FFFFFF")
 HEADER_FONT = Font(bold=True)
 THIN_GREY = Side(style="thin", color="D9E1F2")
+CARD_BORDER = Border(left=THIN_GREY, right=THIN_GREY, top=THIN_GREY, bottom=THIN_GREY)
 CELL_BORDER = Border(left=THIN_GREY, right=THIN_GREY, top=THIN_GREY, bottom=THIN_GREY)
 MONEY_HEADERS = {
     "Amount",
@@ -104,6 +106,41 @@ def _add_status_colors(worksheet, header_row: int, start_row: int, end_row: int)
         )
 
 
+def _add_summary_cards(worksheet, flat_summary: pd.DataFrame, start_row: int) -> int:
+    if flat_summary.empty:
+        return start_row
+    row = flat_summary.iloc[0]
+    cards = [
+        ("Total Expected", "Total Expected", BLUE_FILL, "1F4E79"),
+        ("Total Paid", "Total Paid", GREEN_FILL, "1E6B1E"),
+        ("Total Amount Due", "Amount Due", RED_FILL, "9C0006"),
+        ("Overall Status", "Overall Status", YELLOW_FILL, "9C6500"),
+    ]
+    for index, (key, label, fill, color) in enumerate(cards):
+        start_col = 1 + index * 2
+        end_col = start_col + 1
+        start_letter = get_column_letter(start_col)
+        end_letter = get_column_letter(end_col)
+        worksheet.merge_cells(start_row=start_row, start_column=start_col, end_row=start_row, end_column=end_col)
+        worksheet.merge_cells(start_row=start_row + 1, start_column=start_col, end_row=start_row + 2, end_column=end_col)
+        label_cell = worksheet.cell(row=start_row, column=start_col, value=label)
+        value = row.get(key, "")
+        value_cell = worksheet.cell(row=start_row + 1, column=start_col, value=value)
+        label_cell.fill = fill
+        value_cell.fill = fill
+        label_cell.font = Font(bold=True, color="1F4E79")
+        value_cell.font = Font(bold=True, size=14, color=color)
+        label_cell.alignment = Alignment(horizontal="center", vertical="center")
+        value_cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        label_cell.border = CARD_BORDER
+        value_cell.border = CARD_BORDER
+        if isinstance(value, (int, float)):
+            value_cell.number_format = "#,##0.00"
+        worksheet.column_dimensions[start_letter].width = 16
+        worksheet.column_dimensions[end_letter].width = 16
+    return start_row + 4
+
+
 def write_collection_history_report(
     output_path: Path,
     transaction_history: pd.DataFrame,
@@ -117,15 +154,26 @@ def write_collection_history_report(
     with pd.ExcelWriter(output_path, engine="openpyxl") as writer:
         for flat_no in flat_order:
             sheet_name = str(flat_no)
-            flat_summary = period_summary[period_summary["Flat"] == flat_no]
+            flat_summary = period_summary[period_summary["Flat"] == flat_no].reset_index(drop=True)
             flat_monthly = monthly_reconciliation[monthly_reconciliation["Flat"] == flat_no]
             flat_transactions = transaction_history[transaction_history["Flat"] == flat_no]
 
-            next_row = _write_table(writer, sheet_name, flat_summary, start_row=2)
-            worksheet = writer.sheets[sheet_name]
+            worksheet = writer.book.create_sheet(sheet_name)
             worksheet["A1"] = f"Flat {flat_no} — Collection History"
             worksheet["A1"].font = TITLE_FONT
             worksheet["A1"].fill = TITLE_FILL
+            worksheet["A1"].alignment = Alignment(horizontal="left", vertical="center")
+            worksheet.merge_cells("A1:H1")
+            worksheet.row_dimensions[1].height = 24
+            worksheet["I1"] = f"Generated: {datetime.now().strftime('%d %b %Y %H:%M')}"
+            worksheet["I1"].font = Font(italic=True, color="666666", size=9)
+            worksheet["I1"].alignment = Alignment(horizontal="right", vertical="center")
+            worksheet.merge_cells("I1:L1")
+
+            next_row = _add_summary_cards(worksheet, flat_summary, start_row=2)
+            worksheet.cell(row=next_row, column=1).value = "Period Summary"
+            worksheet.cell(row=next_row, column=1).font = HEADER_FONT
+            next_row = _write_table(writer, sheet_name, flat_summary, start_row=next_row)
 
             worksheet.cell(row=next_row, column=1).value = "Monthly Reconciliation"
             worksheet.cell(row=next_row, column=1).font = HEADER_FONT
@@ -142,8 +190,11 @@ def write_collection_history_report(
             worksheet.cell(row=next_row, column=1).font = HEADER_FONT
             _write_table(writer, sheet_name, flat_transactions, start_row=next_row)
 
-            worksheet.freeze_panes = "A3"
+            worksheet.freeze_panes = "A2"
             worksheet.sheet_view.showGridLines = False
             _set_column_widths(worksheet)
+
+        if "Sheet" in writer.book.sheetnames and len(writer.book.sheetnames) > 1:
+            del writer.book["Sheet"]
 
     return output_path

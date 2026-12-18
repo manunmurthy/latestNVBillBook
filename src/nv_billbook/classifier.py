@@ -20,6 +20,20 @@ FLAT_PATTERNS = [
     re.compile(r"([ABC])\s*BLOCK\s*[- ]?(\d{3})\b", re.IGNORECASE),
 ]
 
+ALLOWED_FLAT_NUMBERS: set[str] = {
+    f"A{floor}{unit:02d}" for floor in range(0, 4) for unit in range(1, 21)
+} | {
+    f"B{floor}{unit:02d}" for floor in range(0, 4) for unit in range(1, 13)
+} | {
+    f"C{floor}{unit:02d}" for floor in range(0, 4) for unit in range(1, 19)
+}
+
+
+def is_allowed_flat_no(flat_no: str | None) -> bool:
+    if not flat_no:
+        return False
+    return flat_no.upper() in ALLOWED_FLAT_NUMBERS
+
 INCOME_TYPE_RULES: list[tuple[str, Iterable[str]]] = [
     ("Maintenance", ("maintenance", "maint", "mnt", "main")),
     ("Water Bill", ("waterbill", "water bill", "water")),
@@ -56,9 +70,11 @@ def extract_flat_no(text: str) -> str | None:
         if not match:
             continue
         if len(match.groups()) == 2:
-            return _normalize_flat(match.group(1), match.group(2))
-        token = match.group(1).upper()
-        return token
+            flat_no = _normalize_flat(match.group(1), match.group(2))
+        else:
+            flat_no = match.group(1).upper()
+        if is_allowed_flat_no(flat_no):
+            return flat_no
     return None
 
 
@@ -229,12 +245,8 @@ def classify_transactions(
                 flat_no = resolved_flat
             if flat_info:
                 sqft_value = flat_info.sqft
-            elif flat_no:
-                info = flats_registry.get(flat_no)
-                if info:
-                    sqft_value = info.sqft
-        elif flat_no:
-            sqft_value = None
+        elif flat_no and not is_allowed_flat_no(flat_no):
+            flat_no = None
 
         types.append(txn_type)
         flat_nos.append(flat_no)

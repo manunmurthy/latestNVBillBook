@@ -4,6 +4,9 @@ flats:
     sqft: 1172
     payer_names:
     - PRAMIT PANDA
+    - PRAMITPAN DA
+    - PRAMITP ANDA
+    - PRAM ITPANDA
     notes: ''
     upi_ids: []
   A002:
@@ -24,6 +27,9 @@ flats:
     sqft: 1302
     payer_names:
     - LOKESH SETTY
+    - LOKESHSETTY
+    - LOKES HSETTY
+    - L OKESHSETTY
     notes: ''
     upi_ids: []
   A005:
@@ -59,6 +65,7 @@ flats:
     sqft: 1552
     payer_names:
     - ARUN BALAGOPAL
+    - ARUNBA LAGOPAL
     notes: ''
     upi_ids: []
   A010:
@@ -66,6 +73,7 @@ flats:
     sqft: 1154
     payer_names:
     - EBIN KANAGA JOZER
+    - EBINKANAGAJOZER
     notes: ''
     upi_ids: []
   A011:
@@ -73,6 +81,7 @@ flats:
     sqft: 1118
     payer_names:
     - ASHWIN KOTEBAVI
+    - ASH WINKOTEBAVI
     notes: ''
     upi_ids: []
   A012:
@@ -87,6 +96,7 @@ flats:
     sqft: 1189
     payer_names:
     - DORA RAGHAVENDRA VINAY NAGARI
+    - DORARA GHAVENDRAVINAYNAGARI
     notes: ''
     upi_ids: []
   A014:
@@ -108,6 +118,7 @@ flats:
     sqft: 1110
     payer_names:
     - RAKSHITH M
+    - RAKSHITHM
     notes: ''
     upi_ids: []
   A017:
@@ -115,6 +126,7 @@ flats:
     sqft: 1260
     payer_names:
     - K B PONNAMMA
+    - KBPONNA MMA
     notes: ''
     upi_ids: []
   A018:
@@ -129,6 +141,7 @@ flats:
     sqft: 1264
     payer_names:
     - GYANUBA URANAKAR
+    - GYANUBAURANAKAR
     notes: ''
     upi_ids: []
   A020:
@@ -136,6 +149,7 @@ flats:
     sqft: 1110
     payer_names:
     - M H MAHALENGAM
+    - MH MAHALENGAM
     notes: ''
     upi_ids: []
   A101:
@@ -143,6 +157,7 @@ flats:
     sqft: 1172
     payer_names:
     - SHARATH CHANDRAN
+    - S HARATHCHANDRAN
     notes: ''
     upi_ids: []
   A102:
@@ -176,6 +191,7 @@ flats:
     sqft: 1118
     payer_names:
     - T JAYACHANDRAN
+    - TJAYACHANDRAN
     notes: ''
     upi_ids: []
   A107:
@@ -219,6 +235,7 @@ flats:
     payer_names:
     - SANKETH S JAIN
     - SANKETHSJAIN
+    - SANKETHS JAIN
     notes: ''
     upi_ids: []
   A113:
@@ -226,6 +243,7 @@ flats:
     sqft: 1189
     payer_names:
     - SOUMYARANJAN MOHAPATRA
+    - SOUM YARANJANMOHAPATRA
     notes: ''
     upi_ids: []
   A114:
@@ -248,6 +266,7 @@ flats:
     sqft: 1228
     payer_names:
     - MILAN KUILA
+    - MIL ANKUILA
     notes: ''
     upi_ids: []
   A117:
@@ -278,6 +297,7 @@ flats:
     - SAUMYA RANJAN MOHAPATRA
     - MR SAUMYA RANJAN MOH
     - SAUMYARANJAN
+    - SAUMYARANJAN MOHAPATR A
     notes: ''
     upi_ids: []
   A201:
@@ -286,6 +306,8 @@ flats:
     payer_names:
     - KAVYAK BABU ANUMUKONDA
     - ANUMUKONDA KAVYAK BABU
+    - AN UMUKONDAKAVYAKBABU
+    - ANUM UKONDAKAVYAKBABU
     notes: ''
     upi_ids: []
   A202:
@@ -307,6 +329,7 @@ flats:
     sqft: 1424
     payer_names:
     - JAYASUDHA J C
+    - JAYASUDHAJC
     notes: ''
     upi_ids: []
   A205:
@@ -327,6 +350,7 @@ flats:
     sqft: 1232
     payer_names:
     - BAISHNABI SAHU
+    - BAISHNABISAHU
     notes: ''
     upi_ids: []
   A208:
@@ -334,6 +358,7 @@ flats:
     sqft: 1547
     payer_names:
     - RANJITH MENON P V
+    - RAN JITHMENONPV
     notes: ''
     upi_ids: []
   A209:
@@ -341,6 +366,7 @@ flats:
     sqft: 1552
     payer_names:
     - KIRAN KUMAR BARLA
+    - KIRANKUMAR BARLA
     notes: ''
     upi_ids: []
   A210:
@@ -376,6 +402,7 @@ flats:
     sqft: 1168
     payer_names:
     - K B MOHAN
+    - KB MOHAN
     notes: ''
     upi_ids: []
   A215:
@@ -404,6 +431,7 @@ flats:
     payer_names:
     - MR HARSH  VATS
     - HARSH VATS
+    - MRHARSHVATS
     notes: ''
     upi_ids: []
   A219:
@@ -417,6 +445,7 @@ flats:
     sqft: 1228
     payer_names:
     - EARESH KUMAR L
+    - EARESHKUMAR L
     notes: ''
     upi_ids: []
   A301:
@@ -431,6 +460,7 @@ flats:
     sqft: 1192
     payer_names:
     - ARCHIT JAIN
+    - ARCHITJAIN
     notes: ''
     upi_ids: []
   A303:
@@ -447,6 +477,7 @@ flats:
     - GOUTAM B K
     - GOUTHAMB
     - GOUTHAM B
+    - GOUTHAMBK
     notes: ''
     upi_ids: []
   A305:
@@ -454,6 +485,7 @@ flats:
     sqft: 1210
     payer_names:
     - SUYASH SHRESTHA
+    - SUYASHSHRESTHA
     notes: ''
     upi_ids: []
   A306:
@@ -461,6 +493,7 @@ flats:
     sqft: 1118
     payer_names:
     - VIJAYAKUMAR RAJU  SO
+    - VIJAYAKUMARRAJU SO
     notes: ''
     upi_ids: []
   A307:
@@ -468,6 +501,7 @@ flats:
     sqft: 1232
     payer_names:
     - K  MUKUNTH
+    - K M UKUNTH
     notes: ''
     upi_ids: []
   A308:
@@ -515,6 +549,7 @@ flats:
     sqft: 1189
     payer_names:
     - VIVEKANANDA SHARMA
+    - VI VEKANANDASHARMA
     notes: ''
     upi_ids: []
   A314:
@@ -535,6 +570,7 @@ flats:
     sqft: 1228
     payer_names:
     - ANU RAJ T
+    - ANURAJT
     notes: ''
     upi_ids: []
   A317:
@@ -564,5 +600,6 @@ flats:
     sqft: 1228
     payer_names:
     - MANU N
+    - MANUN
     notes: ''
     upi_ids: []

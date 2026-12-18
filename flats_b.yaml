@@ -17,6 +17,7 @@ flats:
     sqft: 1104
     payer_names:
     - YERUSU JANARDHANA REDDY
+    - YE RUSUJANARDHANAREDDY
     notes: ''
     upi_ids: []
   B004:
@@ -115,6 +116,8 @@ flats:
     sqft: 1104
     payer_names:
     - SANTHANAM KRISHNAN
+    - SANTHAN AMKRISHNAN
+    - SANT HANAMKRISHNAN
     notes: ''
     upi_ids: []
   B106:
@@ -151,6 +154,7 @@ flats:
     sqft: 1564
     payer_names:
     - P MANOJ PRABHANJAN
+    - P MANOJPRABHANJAN
     notes: ''
     upi_ids: []
   B111:
@@ -192,6 +196,7 @@ flats:
     sqft: 1104
     payer_names:
     - TARKESHWAR P VISHVAKARMA
+    - TARKESHW ARPVISHVAKARMA
     notes: ''
     upi_ids: []
   B205:
@@ -227,6 +232,7 @@ flats:
     sqft: 1605
     payer_names:
     - P NIHAARIKA
+    - PNI HAARIKA
     notes: ''
     upi_ids: []
   B210:
@@ -248,6 +254,7 @@ flats:
     sqft: 1281
     payer_names:
     - RANJITH MENON P V
+    - R ANJITHMENONPV
     notes: ''
     upi_ids: []
   B301:
@@ -256,6 +263,7 @@ flats:
     payer_names:
     - SUBHANKAR SINHA MAHAPATRA
     - SUBHANKARSINHA
+    - SUBHANKARSINHA MAHAPA TRA
     notes: ''
     upi_ids: []
   B302:
@@ -278,6 +286,7 @@ flats:
     sqft: 1104
     payer_names:
     - PUNEETH KUMAR KOLLIPARA
+    - PUNEETHKUMARKOLLIPARA
     notes: ''
     upi_ids: []
   B305:
@@ -292,6 +301,7 @@ flats:
     sqft: 1121
     payer_names:
     - GANAPATI RANGANATH S
+    - GANAPATIRANGANATH S
     notes: ''
     upi_ids: []
   B307:
@@ -306,6 +316,7 @@ flats:
     sqft: 1228
     payer_names:
     - TANYA RUBY
+    - TANYARUBY
     notes: ''
     upi_ids: []
   B309:
@@ -319,6 +330,7 @@ flats:
     sqft: 1564
     payer_names:
     - LYDIA VANDANA CUTINHA
+    - LYDI AVANDANACUTINHA
     notes: ''
     upi_ids: []
   B311:
@@ -333,5 +345,6 @@ flats:
     sqft: 1281
     payer_names:
     - A A DEVARAJ
+    - AADEVARAJ
     notes: ''
     upi_ids: []

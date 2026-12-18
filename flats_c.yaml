@@ -4,6 +4,7 @@ flats:
     sqft: 1081
     payer_names:
     - DEVENDRA SINGH BOHRA G
+    - DEVE NDRASINGHBOHRAG
     notes: ''
     upi_ids: []
   C002:
@@ -33,6 +34,7 @@ flats:
     sqft: 1411
     payer_names:
     - VISHALAKSHI P
+    - VIS HALAKSHIP
     notes: ''
     upi_ids: []
   C006:
@@ -66,7 +68,8 @@ flats:
   C010:
     block: C
     sqft: 1096
-    payer_names: []
+    payer_names:
+    - DINESH K NAIDU
     notes: ''
     upi_ids: []
   C011:
@@ -107,6 +110,7 @@ flats:
     sqft: 1323
     payer_names:
     - MANJUNATH PAI
+    - MAN JUNATHPAI
     notes: ''
     upi_ids: []
   C017:
@@ -129,6 +133,7 @@ flats:
     sqft: 1220
     payer_names:
     - VIGNESH MOHANDAS
+    - VIGNESHMOHA NDAS
     notes: ''
     upi_ids: []
   C102:
@@ -179,6 +184,7 @@ flats:
     - AKASH R
     - MUKESH N
     - MUKESH
+    - AKASHR
     notes: ''
     upi_ids: []
   C109:
@@ -186,6 +192,7 @@ flats:
     sqft: 1260
     payer_names:
     - NAVEEN BODAPATI
+    - NAV EENBODAPATI
     notes: ''
     upi_ids: []
   C110:
@@ -193,6 +200,7 @@ flats:
     sqft: 1235
     payer_names:
     - MAHESH D DHARESHWAR
+    - MAHESHD DHARESHWAR
     notes: ''
     upi_ids: []
   C111:
@@ -207,6 +215,7 @@ flats:
     sqft: 1235
     payer_names:
     - KARTHIKA DEVI N
+    - KARTHIKADEVI N
     notes: ''
     upi_ids: []
   C113:
@@ -228,7 +237,8 @@ flats:
   C115:
     block: C
     sqft: 1192
-    payer_names: []
+    payer_names: 
+    - ROMMALA GANAVI
     notes: ''
     upi_ids: []
   C116:
@@ -257,6 +267,7 @@ flats:
     sqft: 1220
     payer_names:
     - LAXMI VAIJAPPA MAGEN
+    - LAXMIVAIJAPPAMAGEN
     notes: ''
     upi_ids: []
   C202:
@@ -285,6 +296,7 @@ flats:
     sqft: 1625
     payer_names:
     - MOHAMMED AMEEN
+    - MO HAMMEDAMEEN
     notes: ''
     upi_ids: []
   C206:
@@ -298,6 +310,7 @@ flats:
     sqft: 1571
     payer_names:
     - T KIRAN KUMAR DORA
+    - TKIRANKUMAR DORA
     notes: ''
     upi_ids: []
   C208:
@@ -305,6 +318,7 @@ flats:
     sqft: 1639
     payer_names:
     - RUMIT B PATEL
+    - RUMITBPATEL
     notes: ''
     upi_ids: []
   C209:
@@ -318,6 +332,7 @@ flats:
     sqft: 1235
     payer_names:
     - ANWAY BANERJEE
+    - ANWAYBANERJEE
     notes: ''
     upi_ids: []
   C211:
@@ -325,6 +340,7 @@ flats:
     sqft: 1235
     payer_names:
     - ODUGU SIDDHARTHA
+    - ODUG USIDDHARTHA
     notes: ''
     upi_ids: []
   C212:
@@ -332,6 +348,7 @@ flats:
     sqft: 1235
     payer_names:
     - MURALI KRISHNA BALE
+    - MURALIKRISHNAB ALE
     notes: ''
     upi_ids: []
   C213:
@@ -346,6 +363,7 @@ flats:
     sqft: 1192
     payer_names:
     - NISHANT GAURAV
+    - NISHANTGAURAV
     notes: ''
     upi_ids: []
   C215:
@@ -353,6 +371,7 @@ flats:
     sqft: 1192
     payer_names:
     - PAVITHRA RAVI
+    - PAV ITHRARAVI
     notes: ''
     upi_ids: []
   C216:
@@ -374,6 +393,8 @@ flats:
     sqft: 1247
     payer_names:
     - VENKATA SOMA SEKHAR POTHABATHULA
+    - VENKATA SOM ASEKHARPOTHABATHULA
+    - VE NKATASOMASEKHARPOTHABATHULA
     notes: ''
     upi_ids: []
   C301:
@@ -381,6 +402,7 @@ flats:
     sqft: 1220
     payer_names:
     - LOVEKESH KUMAR
+    - L OVEKESHKUMAR
     notes: ''
     upi_ids: []
   C302:
@@ -388,6 +410,7 @@ flats:
     sqft: 1240
     payer_names:
     - ASHWIJA K R
+    - ASHWIJAKR
     notes: ''
     upi_ids: []
   C303:
@@ -395,6 +418,7 @@ flats:
     sqft: 1265
     payer_names:
     - RAJESH BHARTI
+    - RAJES
     notes: ''
     upi_ids: []
   C304:
@@ -402,6 +426,7 @@ flats:
     sqft: 1240
     payer_names:
     - VIJAY KUMAR POLISETT
+    - VIJAYKUMARPOLISETT
     notes: ''
     upi_ids: []
   C305:
@@ -423,6 +448,7 @@ flats:
     sqft: 1571
     payer_names:
     - GAURAV KUMAR
+    - GAURAVKUMAR
     notes: ''
     upi_ids: []
   C308:
@@ -430,6 +456,7 @@ flats:
     sqft: 1639
     payer_names:
     - DINESH KUMAR
+    - DINESHKUMAR
     notes: ''
     upi_ids: []
   C309:
@@ -451,6 +478,7 @@ flats:
     sqft: 1235
     payer_names:
     - GAURAV PANDEY
+    - GAURAVPANDEY
     notes: ''
     upi_ids: []
   C312:
@@ -487,6 +515,7 @@ flats:
     sqft: 1323
     payer_names:
     - ASHWITH KUMAR V R
+    - ASHW ITHKUMARVR
     notes: ''
     upi_ids: []
   C317:
@@ -501,5 +530,6 @@ flats:
     sqft: 1247
     payer_names:
     - TEJAS J N
+    - TE JASJN
     notes: ''
     upi_ids: []

@@ -19,6 +19,22 @@ def _compact_name(value: str) -> str:
     return re.sub(r"[^A-Z0-9]", "", value.upper())
 
 
+ALLOWED_FLAT_NUMBERS: set[str] = {
+    f"A{floor}{unit:02d}" for floor in range(0, 4) for unit in range(1, 21)
+} | {
+    f"B{floor}{unit:02d}" for floor in range(0, 4) for unit in range(1, 13)
+} | {
+    f"C{floor}{unit:02d}" for floor in range(0, 4) for unit in range(1, 19)
+}
+
+
+def is_allowed_flat_no(flat_no: str | None) -> bool:
+    if not flat_no:
+        return False
+    normalized = flat_no.upper().replace("-", "").replace(" ", "")
+    return normalized in ALLOWED_FLAT_NUMBERS
+
+
 @dataclass
 class FlatInfo:
     flat_no: str
@@ -73,7 +89,9 @@ class FlatsRegistry:
 
         flats: dict[str, FlatInfo] = {}
         for flat_no, entry in flats_raw.items():
-            flat_key = flat_no.upper()
+            flat_key = flat_no.upper().replace("-", "").replace(" ", "")
+            if flat_key not in ALLOWED_FLAT_NUMBERS:
+                continue
             sqft = sqft_map.get(flat_key, int(entry.get("sqft", 0)))
             flats[flat_key] = FlatInfo(
                 flat_no=flat_key,
@@ -121,7 +139,10 @@ class FlatsRegistry:
     def get(self, flat_no: str | None) -> FlatInfo | None:
         if not flat_no:
             return None
-        return self.flats.get(flat_no.upper().replace("-", "").replace(" ", ""))
+        normalized = flat_no.upper().replace("-", "").replace(" ", "")
+        if normalized not in ALLOWED_FLAT_NUMBERS:
+            return None
+        return self.flats.get(normalized)
 
     def lookup_by_payer(self, payer_name: str) -> FlatInfo | None:
         normalized = _normalize_name(payer_name)
@@ -164,7 +185,10 @@ class FlatsRegistry:
         if info:
             return info.flat_no, info
 
-        return flat_no, None
+        normalized = (flat_no or "").upper().replace("-", "").replace(" ", "")
+        if normalized and normalized not in ALLOWED_FLAT_NUMBERS:
+            return None, None
+        return (normalized or None), None
 
     def maintenance_amount(self, flat_no: str) -> float | None:
         info = self.get(flat_no)

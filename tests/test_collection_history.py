@@ -129,9 +129,11 @@ def test_history_workbook_can_be_limited_to_one_flat(
     )
 
     workbook = load_workbook(output_path, data_only=True)
+    ws = workbook["A001"]
     assert workbook.sheetnames == ["A001"]
-    assert workbook["A001"]["A1"].value == "Flat A001 — Collection History"
-    assert workbook["A001"]["A4"].value == "A001"
+    assert ws["A1"].value == "Flat A001 — Collection History"
+    assert any(ws.cell(row=r, column=1).value == "A001" for r in range(1, ws.max_row + 1))
+    assert any(ws.cell(row=r, column=1).value == "Period Summary" for r in range(1, ws.max_row + 1))
 
 
 def test_flat_filter_accepts_comma_separated_flat_numbers(registry: FlatsRegistry) -> None:

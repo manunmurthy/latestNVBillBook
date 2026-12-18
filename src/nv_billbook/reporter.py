@@ -256,6 +256,24 @@ def _prepare_display_frame(df: pd.DataFrame, txn_type: str) -> pd.DataFrame:
     return display
 
 
+def _build_defaulters_frame(reconciliation_df: pd.DataFrame) -> pd.DataFrame:
+    if reconciliation_df.empty:
+        return pd.DataFrame(
+            columns=["Flat", "Sqft", "Expected", "Paid", "Amount Due", "Status"]
+        )
+    defaulters = reconciliation_df[
+        reconciliation_df["Status"].isin(["Pending", "Short"])
+    ].copy()
+    if defaulters.empty:
+        return pd.DataFrame(
+            columns=["Flat", "Sqft", "Expected", "Paid", "Amount Due", "Status"]
+        )
+    defaulters = defaulters[
+        ["Flat", "Sqft", "Expected", "Paid", "Amount Due", "Status"]
+    ].sort_values(by=["Flat"], ascending=[True])
+    return defaulters.reset_index(drop=True)
+
+
 def _build_summary_rows(
     parsed: ParsedStatement,
     split: dict[str, pd.DataFrame],
@@ -493,23 +511,20 @@ def _style_reconciliation_sheet(worksheet) -> None:
         cell.border = CARD_BORDER
     _add_reconciliation_conditional_formatting(worksheet)
     _append_totals_row(worksheet, label="TOTAL")
-    # summary counts row above? no, keep simple; add status counts as a note in right side
     headers = {cell.value: idx for idx, cell in enumerate(worksheet[1], start=1)}
     status_idx = headers.get("Status")
     if not status_idx:
         return
     last = worksheet.max_row
-    # add a small status summary block to the right
     start_col = worksheet.max_column + 2
-    labels = ["Status", "Count"]
-    for i, v in enumerate(labels, start=start_col):
+    for i, v in enumerate(["Status", "Count"], start=start_col):
         c = worksheet.cell(row=1, column=i, value=v)
         c.fill = HEADER_FILL
         c.font = HEADER_FONT
         c.border = CARD_BORDER
         c.alignment = Alignment(horizontal="center")
     ws_letter = get_column_letter(status_idx)
-    data_end = last - 1  # exclude totals row
+    data_end = max(2, last - 1)
     for r_i, (status, fill, color) in enumerate([
         ("Paid", GREEN_FILL, "1E6B1E"),
         ("Pending", YELLOW_FILL, "9C6500"),
@@ -519,11 +534,47 @@ def _style_reconciliation_sheet(worksheet) -> None:
         sc = worksheet.cell(row=r_i, column=start_col, value=status)
         vc = worksheet.cell(row=r_i, column=start_col + 1,
                             value=f'=COUNTIF({ws_letter}2:{ws_letter}{data_end},"{status}")')
-        sc.fill = fill; sc.font = Font(bold=True, color=color); sc.border = CELL_BORDER
-        vc.fill = fill; vc.font = Font(bold=True, color=color); vc.border = CELL_BORDER
+        sc.fill = fill
+        sc.font = Font(bold=True, color=color)
+        sc.border = CELL_BORDER
+        vc.fill = fill
+        vc.font = Font(bold=True, color=color)
+        vc.border = CELL_BORDER
         vc.alignment = Alignment(horizontal="center")
     worksheet.column_dimensions[get_column_letter(start_col)].width = 12
     worksheet.column_dimensions[get_column_letter(start_col + 1)].width = 10
+
+
+def _style_defaulters_sheet(worksheet) -> None:
+    for cell in worksheet[1]:
+        cell.fill = HEADER_FILL
+        cell.font = HEADER_FONT
+        cell.border = CARD_BORDER
+    headers = {cell.value: idx for idx, cell in enumerate(worksheet[1], start=1)}
+    status_idx = headers.get("Status")
+    last_row = max(2, worksheet.max_row)
+    last_col = get_column_letter(max(1, worksheet.max_column))
+    if status_idx:
+        letter = get_column_letter(status_idx)
+        full_range = f"A2:{last_col}{last_row}"
+        worksheet.conditional_formatting.add(
+            full_range,
+            FormulaRule(formula=[f'${letter}2="Pending"'], fill=YELLOW_FILL),
+        )
+        worksheet.conditional_formatting.add(
+            full_range,
+            FormulaRule(formula=[f'${letter}2="Short"'], fill=RED_FILL),
+        )
+        status_range = f"{letter}2:{letter}{last_row}"
+        worksheet.conditional_formatting.add(
+            status_range,
+            FormulaRule(formula=[f'{letter}2="Pending"'], font=Font(color="9C6500", bold=True)),
+        )
+        worksheet.conditional_formatting.add(
+            status_range,
+            FormulaRule(formula=[f'{letter}2="Short"'], font=Font(color="9C0006", bold=True)),
+        )
+    _append_totals_row(worksheet, label="TOTAL DUE")
 
 
 def _add_generated_note(ws) -> None:
@@ -566,9 +617,24 @@ def write_monthly_report(
         if flats_registry
         else pd.DataFrame()
     )
+    defaulters_df = _build_defaulters_frame(reconciliation_df)
+    if not reconciliation_df.empty:
+        pending_count = int(reconciliation_df["Status"].isin(["Pending", "Short"]).sum())
+        due_amount = float(reconciliation_df["Amount Due"].sum())
+        extra = pd.DataFrame(
+            [
+                ("", ""),
+                ("Maintenance Defaulters", pending_count),
+                ("Maintenance Amount Due (₹)", due_amount),
+            ],
+            columns=["Metric", "Value"],
+        )
+        summary_df = pd.concat([summary_df, extra], ignore_index=True)
 
     with pd.ExcelWriter(output_path, engine="openpyxl") as writer:
         summary_df.to_excel(writer, sheet_name="Summary", index=False)
+        if not reconciliation_df.empty:
+            defaulters_df.to_excel(writer, sheet_name="Defaulters", index=False)
         credits_df.to_excel(writer, sheet_name="Credits", index=False)
         debits_df.to_excel(writer, sheet_name="Debits", index=False)
         if not other_df.empty:
@@ -578,6 +644,7 @@ def write_monthly_report(
             reconciliation_df.to_excel(writer, sheet_name="Maintenance Reconciliation", index=False)
 
         for sheet_name, frame in (
+            ("Defaulters", defaulters_df),
             ("Credits", credits_df),
             ("Debits", debits_df),
             ("Other", other_df),
@@ -585,14 +652,17 @@ def write_monthly_report(
         ):
             if sheet_name in writer.sheets:
                 _format_sheet_columns(writer, sheet_name, frame)
-                _append_totals_row(writer.sheets[sheet_name])
+                if sheet_name != "Defaulters":
+                    _append_totals_row(writer.sheets[sheet_name])
+
+        if "Defaulters" in writer.sheets:
+            _style_defaulters_sheet(writer.sheets["Defaulters"])
 
         if "Maintenance Reconciliation" in writer.sheets:
             _format_sheet_columns(writer, "Maintenance Reconciliation", reconciliation_df)
             _style_reconciliation_sheet(writer.sheets["Maintenance Reconciliation"])
 
         summary_sheet = writer.sheets["Summary"]
-        # prettify summary before inserting title rows
         _style_summary_sheet(writer, "Summary", summary_df)
         summary_sheet.insert_rows(1, 2)
         summary_sheet["A1"] = config.society_name
@@ -610,11 +680,11 @@ def write_monthly_report(
         _add_summary_cards(summary_sheet, summary_df, reconciliation_df if not reconciliation_df.empty else None)
         summary_sheet.freeze_panes = "A4"
 
-        # sheet tab colors
         tab_colors = {
             "Summary": "1F4E79",
+            "Defaulters": "C62828",
             "Credits": "2E7D32",
-            "Debits": "C62828",
+            "Debits": "B71C1C",
             "Other": "757575",
             "All Transactions": "546E7A",
             "Maintenance Reconciliation": "F57C00",
